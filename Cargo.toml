@@ -1,0 +1,13 @@
+[package]
+name = "silicon_01"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+cpu_rasteriser = { git = "https://github.com/costott/cpu_rasteriser", rev = "f256bb745e3791b9587f618a5c31620455942bcd" }
+engine = { git = "https://github.com/costott/cpu_rasteriser", rev = "f256bb745e3791b9587f618a5c31620455942bcd" }
+hound = "3.5"
+image = "0.25.10"
+minifb = "0.28"
+thiserror = "2"
