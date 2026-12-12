@@ -4,9 +4,9 @@
     <img src="./assets/first-light.gif" width="560">
 </p>
 
-A looping, trailer-style short rendered entirely on the CPU by [cpu_rasteriser](https://github.com/costott/cpu_rasteriser) and its engine. A chip powers on tile by tile, as the renderer's threads bin the screen; the Utah teapot assembles itself from triangles streaming out of the die; a warping, ray-marched mandelbulb hologram rises over it; then the chip erupts into a grid of the renderer's primitives and a montage of 56 worlds, from a neon city and a coral reef to sumi-e ink and a black hole, cutting faster and faster until re-picked worlds blur into a white-out, before the screen shuts down tile by tile. It is the first of the `silicon` showcase series, which will grow as the engine does.
+A looping, trailer-style short rendered entirely on the CPU by [cpu_rasteriser](https://github.com/costott/cpu_rasteriser) and its engine. A chip powers on tile by tile, as the renderer's threads bin the screen; the Utah teapot assembles itself from triangles streaming out of the die; a warping, ray-marched mandelbulb hologram rises over it; then the chip erupts into a grid of the renderer's primitives and a montage of 56 worlds, cutting faster and faster until worlds blur into a white-out, before the screen shuts down tile by tile. It is the first of the `silicon` showcase series, which will grow as the engine does.
 
-It uses SIMD shaders throughout, shadow maps, HDR bloom, ray marching, screen-space stylisation (oil paint, hatching, halftone, CRT and more), and captions set from a signed-distance-field font (Inter Display), which render in as the screen's tiles do: traced in lines, shaded, then inked.
+It uses SIMD shaders throughout, shadow maps, HDR bloom, ray marching, screen-space stylisation, and captions set from a signed-distance-field font (Inter Display).
 
 ## Running
 
@@ -29,12 +29,9 @@ Space pauses the director and lets you orbit the camera (arrow keys or WASD), Le
 
 ## Sound
 
-The film has an original score and sound effects, mixed in Rust from instrument recordings and synthesis, and timed by the code that times the picture, so retiming the film retimes its sound. They are heard in the rendered video; the window plays silently.
+The film has an original score and sound effects, mixed in Rust from instrument recordings and synthesis, and timed by the code that times the picture, so retiming the film retimes its sound. 
 
 ## Rendering a video
 
 `media.sh` records the whole loop as a video with its soundtrack (`./media.sh video <out.mp4> [fps] [size]`, 1080p60 by default) or the silent, caption-free GIF above (`./media.sh gif <out.gif> [fps] [width]`) at full quality, supersampling every frame at twice the output resolution, and encodes it with ffmpeg, which must be on `PATH`. `./media.sh audio <video.mp4> <out.mp4>` renders the soundtrack afresh onto an existing video of the whole loop without recording it again. Run it from the repository root.
 
-## Licence
-
-All rights reserved. The recordings and the font keep their own licences: see [`assets/audio/CREDITS.md`](assets/audio/CREDITS.md) and [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
